@@ -9,7 +9,7 @@ export function DirectorPresentation() {
         <div className="relative min-h-[310px] overflow-hidden bg-gradient-to-br from-[#dbf3fb] to-[#c4e8f4] sm:min-h-[360px]">
           <div aria-hidden="true" className="absolute bottom-[-30%] h-80 w-80 rounded-full border border-white/60 bg-white/20" />
           <div aria-hidden="true" className="absolute left-8 top-8 h-24 w-24 rounded-full bg-[#049DD9]/15 blur-2xl" />
-          <Image src="/director-animado-alta.gif" alt="Dr. Hugo Eduardo Palomino Esteban, director de la UGEL Ambo" fill sizes="(min-width: 768px) 45vw, 100vw" unoptimized className="z-10 object-contain object-bottom" />
+          <Image src="/director-hugo-01.webp" alt="Dr. Hugo Eduardo Palomino Esteban, director de la UGEL Ambo" fill sizes="(min-width: 768px) 45vw, 100vw" className="z-10 object-contain object-bottom" />
         </div>
         <div className="flex flex-col justify-center p-6 sm:p-9 lg:p-12">
           <span className="inline-flex w-fit items-center gap-2 rounded-full bg-[#e6f6fb] px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-[#087da9]"><Building2 className="h-4 w-4" aria-hidden="true" /> Dirección institucional</span>
