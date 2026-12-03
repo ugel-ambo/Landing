@@ -54,7 +54,7 @@ const services = [
     title: "Conformidad del servicio de internet",
     icon: BookUser,
     image: "/CARDS/CONFORMIDAD/conformidad.png",
-    href: "https://internet.ugelambo.edu.pe/login",
+    href: "https://internet.ugelambo.edu.pe/",
     external: true,
   },
   {
