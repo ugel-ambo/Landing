@@ -2,15 +2,13 @@
 
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import L from 'leaflet';
-import { MapPin, Phone, Mail, Clock, Navigation, ExternalLink } from 'lucide-react';
+import { MapPin, Mail, Clock, Navigation, ExternalLink } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
 
 const ugelData = {
   name: 'UGEL Ambo',
   address: 'Bl. Ayancocha Nro. 3 Ayancocha (Misma Plaza de Ayancocha), Ambo, Huánuco',
-  phone: '(+51) 123-456-789',
   email: 'ugelambo308@gmail.com',
   schedule: 'Lunes a Viernes: 8:00 AM - 5:00 PM',
   position: [-10.109838, -76.208217] as [number, number],
@@ -40,12 +38,6 @@ const contactItems = [
     value: ugelData.address,
   },
   {
-    icon: Phone,
-    label: 'Teléfono',
-    value: ugelData.phone,
-    href: `tel:${ugelData.phone.replace(/[^0-9+]/g, '')}`,
-  },
-  {
     icon: Mail,
     label: 'Correo electrónico',
     value: ugelData.email,
@@ -64,29 +56,28 @@ export default function MapClient() {
 
   return (
     <>
-      <Card className="overflow-hidden border-border/60 p-0 shadow-sm">
-        <div className="grid lg:grid-cols-[1fr_1.15fr]">
+      <Card className="overflow-hidden rounded-3xl border-[#dcecf3] bg-white p-0 shadow-[0_18px_50px_-30px_rgba(19,57,79,0.35)]">
+        <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
           {/* Información de contacto */}
-          <div className="flex flex-col gap-6 p-6 sm:p-8 lg:p-10">
+          <div className="flex flex-col gap-5 p-6 sm:p-8 lg:p-10">
             <div className="flex items-center gap-3">
-              <span className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <span className="flex size-12 items-center justify-center rounded-2xl bg-[#e6f6fb] text-[#049DD9]">
                 <MapPin className="size-5" />
               </span>
               <div>
-                <h3 className="text-xl font-bold leading-tight text-foreground">
+                <h3 className="text-xl font-extrabold leading-tight text-[#223F59]">
                   {ugelData.name}
                 </h3>
                 <p className="text-sm text-muted-foreground">Unidad de Gestión Educativa Local</p>
               </div>
             </div>
 
-            <Separator />
-
-            <ul className="flex flex-col gap-5">
+            <div className="h-px bg-[#e5f0f5]" />
+            <ul className="flex flex-col gap-3">
               {contactItems.map(({ icon: Icon, label, value, href }) => (
-                <li key={label} className="flex items-start gap-4">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-primary">
-                    <Icon className="size-[18px]" />
+                <li key={label} className="flex items-start gap-3 rounded-2xl border border-[#e6f0f4] bg-[#f8fcfe] p-3.5">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#049DD9] shadow-sm">
+                    <Icon className="size-[18px]" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
                     <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
@@ -108,13 +99,13 @@ export default function MapClient() {
             </ul>
 
             <div className="mt-auto flex flex-col gap-3 pt-2 sm:flex-row">
-              <Button asChild className="flex-1">
+              <Button asChild className="h-11 flex-1 rounded-xl bg-[#087da9] hover:bg-[#05658a]">
                 <a href={directionsUrl} target="_blank" rel="noopener noreferrer">
                   <Navigation className="size-4" />
                   Cómo llegar
                 </a>
               </Button>
-              <Button asChild variant="outline" className="flex-1">
+              <Button asChild variant="outline" className="h-11 flex-1 rounded-xl border-[#cde6f0] text-[#087da9] hover:bg-[#eaf7fc] hover:text-[#075f83]">
                 <a href={gmapsUrl} target="_blank" rel="noopener noreferrer">
                   <ExternalLink className="size-4" />
                   Ver en Google Maps
@@ -124,7 +115,7 @@ export default function MapClient() {
           </div>
 
           {/* Mapa */}
-          <div className="relative h-[380px] lg:h-auto lg:min-h-[560px]">
+          <div className="relative h-[360px] lg:h-auto lg:min-h-[500px]">
             <MapContainer
               center={ugelData.position}
               zoom={17}
@@ -159,9 +150,9 @@ export default function MapClient() {
             </MapContainer>
 
             {/* Tarjeta flotante sobre el mapa */}
-            <div className="pointer-events-none absolute right-4 top-4 z-[400] rounded-xl border border-border/60 bg-background/90 px-4 py-2.5 shadow-md backdrop-blur-sm">
-              <p className="text-xs font-semibold text-foreground">UGEL Ambo</p>
-              <p className="text-[11px] text-muted-foreground">Ayancocha, Ambo - Huánuco</p>
+            <div className="pointer-events-none absolute right-4 top-4 z-[400] flex items-center gap-2 rounded-xl border border-white/70 bg-white/95 px-3 py-2.5 shadow-lg backdrop-blur-sm">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#e6f6fb] text-[#049DD9]"><MapPin className="h-4 w-4" aria-hidden="true" /></span>
+              <div><p className="text-xs font-bold text-[#223F59]">UGEL Ambo</p><p className="text-[11px] text-slate-500">Ayancocha, Ambo - Huánuco</p></div>
             </div>
           </div>
         </div>

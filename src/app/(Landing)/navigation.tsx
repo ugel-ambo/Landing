@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { INSTITUCIONES_EDUCATIVAS, MAX_PLANCK_ENLACES } from "@/data/iiee";
-import { Facebook, Globe } from "lucide-react";
+import { ChevronRight, Facebook, Globe } from "lucide-react";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -60,6 +60,7 @@ const components: { title: string; href: string; description: string }[] = [
 
 export function NavigationMenuDemo() {
   const isMobile = useIsMobile();
+  const [maxPlanckOpen, setMaxPlanckOpen] = React.useState(false);
   const pathname = usePathname();
   const navClass = "!bg-transparent !text-[#223F59] hover:!bg-[#eaf7fc] hover:!text-[#007dab] focus:!bg-[#eaf7fc] focus:!text-[#007dab] data-[state=open]:!bg-[#eaf7fc] data-[state=open]:!text-[#007dab]";
   const activeClass = "!bg-[#eaf7fc] !text-[#007dab]";
@@ -85,9 +86,15 @@ export function NavigationMenuDemo() {
             II.EE.
           </NavigationMenuTrigger>
           <NavigationMenuContent>
+            <div className="flex items-start" onMouseLeave={() => setMaxPlanckOpen(false)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setMaxPlanckOpen(false); }}>
             <ul className="grid w-[240px] sm:w-[260px] gap-0.5 p-1 max-h-[360px] overflow-y-auto">
+              <li onMouseEnter={() => setMaxPlanckOpen(true)}>
+                <button type="button" aria-expanded={maxPlanckOpen} aria-controls={maxPlanckOpen ? "max-planck-plataformas" : undefined} onFocus={() => setMaxPlanckOpen(true)} onClick={() => setMaxPlanckOpen(true)} onKeyDown={(event) => { if (event.key === "Escape") { event.stopPropagation(); setMaxPlanckOpen(false); } }} className="flex w-full items-center justify-between gap-2 rounded-md px-3 py-2 text-left text-sm font-medium text-[#223F59] hover:bg-[#eaf7fc] focus-visible:outline-2 focus-visible:outline-[#049DD9]">
+                  I.E. Max Planck <ChevronRight className="h-4 w-4 shrink-0 text-[#087da9]" aria-hidden="true" />
+                </button>
+              </li>
               {INSTITUCIONES_EDUCATIVAS.map((ie) => (
-                <li key={ie.id}>
+                <li key={ie.id} onMouseEnter={() => setMaxPlanckOpen(false)}>
                   <NavigationMenuLink asChild>
                     <a
                       href={ie.enlace}
@@ -102,18 +109,15 @@ export function NavigationMenuDemo() {
                   </NavigationMenuLink>
                 </li>
               ))}
-              <li>
-                <details className="rounded-md text-[#223F59]">
-                  <summary className="cursor-pointer rounded-md px-3 py-2 text-sm font-medium hover:bg-[#eaf7fc] focus-visible:outline-2 focus-visible:outline-[#049DD9]">I.E. Max Planck</summary>
-                  <div className="ml-3 border-l border-[#cde7f1] pl-2">
-                    {MAX_PLANCK_ENLACES.map((enlace) => {
-                      const Icon = enlace.tipo === "facebook" ? Facebook : Globe;
-                      return <a key={enlace.tipo} href={enlace.enlace} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-[#087da9] hover:bg-[#eaf7fc] focus-visible:outline-2 focus-visible:outline-[#049DD9]"><Icon className="h-4 w-4" aria-hidden="true" />{enlace.nombre}</a>;
-                    })}
-                  </div>
-                </details>
-              </li>
             </ul>
+            {maxPlanckOpen && <div id="max-planck-plataformas" className="w-40 shrink-0 border-l border-[#dcecf3] p-2">
+              <p className="px-2 py-1 text-xs font-medium text-[#678596]">I.E. Max Planck</p>
+              {MAX_PLANCK_ENLACES.map((enlace) => {
+                const Icon = enlace.tipo === "facebook" ? Facebook : Globe;
+                return <a key={enlace.tipo} href={enlace.enlace} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-md px-2 py-2 text-sm text-[#087da9] hover:bg-[#eaf7fc] focus-visible:outline-2 focus-visible:outline-[#049DD9]"><Icon className="h-4 w-4" aria-hidden="true" />{enlace.nombre}</a>;
+              })}
+            </div>}
+            </div>
           </NavigationMenuContent>
         </NavigationMenuItem>
 

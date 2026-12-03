@@ -15,6 +15,13 @@ interface EnlaceItem {
 
 const enlacesInstitucionales: EnlaceItem[] = [
   {
+    nombre: "Colegios de Alto Rendimiento",
+    siglas: "COAR",
+    logo: "/enlaces/coar.png",
+    url: "https://www.minedu.gob.pe/colegios-de-alto-rendimiento/index.php",
+    glowColor: "group-hover:border-[#e8b92f]/60 group-hover:shadow-[0_10px_25px_rgba(232,185,47,0.25)]",
+  },
+  {
     nombre: "Programa Nacional de Infraestructura Educativa",
     siglas: "PRONIED",
     logo: "/enlaces/pronied.png",
